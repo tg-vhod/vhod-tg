@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Wick VPN — быстрое подключение</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131b2b;
+      --card-inner: #1b253a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --line: #24324c;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --ok: #22c55e;
+      --ok-text-soft: #4ade80;
+      --ok-hover: #16a34a;
+      --ok-text: #05130a;
+      --warn: #f59e0b;
+      --warn-hover: #d97706;
+      --warn-text: #180e02;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: max(16px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(36px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(22px, 5vw, 28px);
+      line-height: 1.22;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .intro-note {
+      font-size: clamp(14px, 3.6vw, 15px);
+      font-weight: 600;
+      color: var(--ok-text-soft);
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-size: clamp(16px, 4vw, 19px);
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .steps-title {
+      font-size: clamp(15px, 3.8vw, 18px);
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .steps {
+      list-style: none;
+      counter-reset: step;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding-left: 34px;
+      font-size: clamp(14px, 3.7vw, 16px);
+      color: #e2e8f0;
+      overflow-wrap: anywhere;
+    }
+
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--card-inner);
+      border: 1px solid var(--line);
+      color: #60a5fa;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hint {
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--card-inner);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 18px;
+    }
+
+    .buttons {
+      display: grid;
+      gap: 10px;
+    }
+
+    .btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 56px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: none;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-step1 {
+      background: var(--ok);
+      color: var(--ok-text);
+    }
+
+    .btn-step1:hover {
+      background: var(--ok-hover);
+    }
+
+    .btn-step2 {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-step2:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-sub {
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0.88;
+      margin-top: 2px;
+    }
+
+    /* Блок 2 */
+    .copy-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .btn-copy {
+      width: 100%;
+      min-height: 52px;
+      background: var(--warn);
+      color: var(--warn-text);
+      border: none;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn-copy:hover {
+      background: var(--warn-hover);
+    }
+
+    .btn-copy:active {
+      transform: scale(0.99);
+    }
+
+    .copy-status {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
+    /* Блок 3 */
+    .benefits {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .benefits li {
+      position: relative;
+      padding-left: 26px;
+      font-size: clamp(14px, 3.7vw, 16px);
+      color: #e2e8f0;
+    }
+
+    .benefits li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--ok-text-soft);
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    /* Блок 4 */
+    .footer-note {
+      font-size: 12px;
+      line-height: 1.45;
+      color: #64748b;
+      text-align: center;
+      padding: 6px 10px 0;
+    }
+
+    @media (min-width: 600px) {
+      .card {
+        padding: 24px 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- БЛОК 1: Инструкция и главные кнопки -->
+    <section class="card">
+      <h1>Как подключить просто</h1>
+      <p class="intro-note">
+        VPN выдаётся через нашего бота в Telegram, поэтому вам сначала нужно зайти в Telegram и там уже подключить VPN на своё устройство.
+      </p>
+
+      <h2 class="steps-title">Как открыть Telegram без VPN</h2>
+      <ol class="steps">
+        <li>Нажмите <strong>«Шаг 1: Открыть Telegram»</strong> — откроется приложение, параметры подставятся сами (вручную ничего вводить не нужно).</li>
+        <li>В появившемся окне нажмите <strong>«Подключить»</strong> (или «Применить»).</li>
+        <li>Дождитесь, пока пропадут «Соединение…» / «Обновление…» и появятся чаты.</li>
+        <li>Вернитесь сюда и нажмите <strong>«Шаг 2: Получить VPN-ключ»</strong>, чтобы открыть бота и оформить доступ.</li>
+      </ol>
+
+      <div class="hint">
+        Если окно подключения не появилось — закройте Telegram, проверьте интернет и снова нажмите «Шаг 1».
+      </div>
+
+      <div class="buttons">
+        <a id="proxyBtn" class="btn btn-step1" href="#" rel="noopener noreferrer">
+          <span>Шаг 1: Открыть Telegram</span>
+          <span class="btn-sub">без ввода IP и порта</span>
+        </a>
+
+        <a id="botBtn" class="btn btn-step2" href="#" target="_blank" rel="noopener noreferrer">
+          <span>Шаг 2: Получить VPN-ключ</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- БЛОК 2: Для ПК и скрытое копирование ссылки -->
+    <section class="card">
+      <h2>Если вы с ПК или кнопка не сработала</h2>
+      <p class="copy-desc">Нажмите кнопку ниже — ссылка на бота скопируется в буфер обмена. Вставьте её в поиск или «Избранное» в Telegram (или отправьте себе на телефон).</p>
+      <button id="copyBtn" class="btn-copy" type="button">Скопировать ссылку на бота</button>
+      <div id="copyStatus" class="copy-status" aria-live="polite"></div>
+    </section>
+
+    <!-- БЛОК 3: Выгоды -->
+    <section class="card">
+      <h2>Почему выбирают Wick VPN</h2>
+      <ul class="benefits">
+        <li>Цена ниже, чем у конкурентов.</li>
+        <li>Стабильное подключение без вылетов.</li>
+        <li>Можно подключить несколько устройств на одну подписку с минимальной доплатой.</li>
+      </ul>
+    </section>
+
+    <!-- БЛОК 4: Мелкий шрифт внизу -->
+    <footer class="footer-note">
+      Прокси на шаге 1 нужен только для временного входа в Telegram, чтобы получить доступ к боту. Полученный QR-код и ключ подключения никому не показывайте и не передавайте третьим лицам.
+    </footer>
+  </div>
+
+  <script>
+    // МЕНЯТЬ РАЗ В 1–2 ДНЯ: свежая ссылка формата https://t.me/proxy?... или tg://proxy?...
+    const PROXY_URL = "https://t.me/proxy?server=ВАШ_СЕРВЕР&port=443&secret=ВАШ_СЕКРЕТ";
+
+    // Реферальная ссылка бота (не отображается на странице, уходит в кнопку Шага 2 и в буфер обмена)
+    const BOT_REFERRAL_URL = "https://t.me/wickvpn_bot?start=partner_445853452";
+
+    const proxyBtn = document.getElementById("proxyBtn");
+    const botBtn = document.getElementById("botBtn");
+
+    proxyBtn.href = PROXY_URL.trim();
+    if (/^tg:\/\//i.test(PROXY_URL.trim())) {
+      proxyBtn.removeAttribute("target");
+    } else {
+      proxyBtn.setAttribute("target", "_blank");
+    }
+
+    botBtn.href = BOT_REFERRAL_URL;
+
+    const copyBtn = document.getElementById("copyBtn");
+    const copyStatus = document.getElementById("copyStatus");
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    copyBtn.addEventListener("click", async () => {
+      let copied = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(BOT_REFERRAL_URL);
+          copied = true;
+        } else {
+          copied = fallbackCopy(BOT_REFERRAL_URL);
+        }
+      } catch {
+        copied = fallbackCopy(BOT_REFERRAL_URL);
+      }
+
+      if (copied) {
+        copyBtn.textContent = "Готово! Вставьте в Telegram";
+        copyStatus.textContent = "Ссылка скопирована в буфер обмена.";
+      } else {
+        copyBtn.textContent = "Не удалось скопировать";
+        copyStatus.textContent = "Откройте страницу по HTTPS или воспользуйтесь кнопкой «Шаг 2» выше.";
+      }
+
+      setTimeout(() => {
+        copyBtn.textContent = "Скопировать ссылку на бота";
+        copyStatus.textContent = "";
+      }, 2500);
+    });
+  </script>
+</body>
+</html>
